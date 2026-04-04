@@ -186,6 +186,7 @@ struct apple_dcp {
 	bool valid_mode;
 	bool use_timestamps;
 	bool hdr_enabled;
+	bool vrr_enabled;
 	struct dcp_set_digital_out_mode_req mode;
 	u64 pixel_clock;
 
