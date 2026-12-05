@@ -23,7 +23,7 @@
 #include <linux/math.h>
 #include <linux/types.h>
 
-#define APPLE_GPU_CACHELINE	16
+#define APPLE_GPU_CACHELINE	128
 
 #define FRAC_16_16(mult, div)    (((mult) << 16) / (div))
 
