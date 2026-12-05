@@ -128,10 +128,6 @@ static void avd_fill_decoded_pixfmt(struct avd_ctx *ctx,
 	fill_comp(&ctx->comp, ctx->image_fmt, pix_mp->width, pix_mp->height);
 	pix_mp->plane_fmt[0].sizeimage += ctx->comp.size;
 
-	/* bytesperline means nothing if the format is interchange */
-	if (is_interchange(pix_mp->pixelformat))
-		pix_mp->plane_fmt[0].bytesperline = ctx->comp.offsets[3];
-
 	if (ctx->coded_fmt_desc->ops->adjust_decoded_fmt)
 		ctx->coded_fmt_desc->ops->adjust_decoded_fmt(ctx, pix_mp);
 
