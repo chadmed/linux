@@ -38,12 +38,12 @@ static void calc_tile_meta(u32 w, u32 h, u32 bpb, u32 tile_dim,
 	tiles_width = DIV_ROUND_UP(w, tile_dim);
 	tiles_height = DIV_ROUND_UP(h, tile_dim);
 	tile_bytes = DIV_ROUND_UP(tile_dim * tile_dim * bpb, 8);
-	*tile = ALIGN(tiles_width * tiles_height * tile_bytes, 16);
+	*tile = ALIGN(tiles_width * tiles_height * tile_bytes, 128);
 
-	meta_tile_w = roundup_pow_of_two(tiles_width);
-	meta_tile_h = roundup_pow_of_two(tiles_height);
+	meta_tile_w = DIV_ROUND_UP(roundup_pow_of_two(w), tile_dim);
+	meta_tile_h = DIV_ROUND_UP(roundup_pow_of_two(h), tile_dim);
 
-	*meta = ALIGN(meta_tile_w * meta_tile_h * meta_hdr_bytes, 16);
+	*meta = ALIGN(meta_tile_w * meta_tile_h * meta_hdr_bytes, 128);
 }
 
 static inline u8 v4l2_format_info_bpp(const struct v4l2_format_info *info,
