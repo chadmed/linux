@@ -61,16 +61,16 @@ void fill_comp(struct avd_comp *comp, enum avd_image_fmt fmt, u32 width,
 	switch (fmt) {
 	case AVD_IMG_FMT_ANY:
 	case AVD_IMG_FMT_420_8BIT:
-		fourcc = V4L2_PIX_FMT_APPLE_IX12;
+		fourcc = V4L2_PIX_FMT_APPLE_AX12;
 		break;
 	case AVD_IMG_FMT_420_10BIT:
-		fourcc = V4L2_PIX_FMT_APPLE_IX03;
+		fourcc = V4L2_PIX_FMT_APPLE_AX03;
 		break;
 	case AVD_IMG_FMT_422_8BIT:
-		fourcc = V4L2_PIX_FMT_APPLE_IX16;
+		fourcc = V4L2_PIX_FMT_APPLE_AX16;
 		break;
 	case AVD_IMG_FMT_422_10BIT:
-		fourcc = V4L2_PIX_FMT_APPLE_IX23;
+		fourcc = V4L2_PIX_FMT_APPLE_AX23;
 		break;
 	}
 	info = v4l2_format_info(fourcc);

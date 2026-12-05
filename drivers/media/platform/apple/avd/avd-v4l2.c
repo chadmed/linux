@@ -37,29 +37,29 @@ static const struct avd_decoded_fmt_desc avd_decoded_fmts[] = {
 		.image_fmt = AVD_IMG_FMT_422_10BIT,
 	},
 	{
-		.fourcc = V4L2_PIX_FMT_APPLE_IX12,
+		.fourcc = V4L2_PIX_FMT_APPLE_AX12,
 		.image_fmt = AVD_IMG_FMT_420_8BIT,
 	},
 	{
-		.fourcc = V4L2_PIX_FMT_APPLE_IX03,
+		.fourcc = V4L2_PIX_FMT_APPLE_AX03,
 		.image_fmt = AVD_IMG_FMT_420_10BIT,
 	},
 	{
-		.fourcc = V4L2_PIX_FMT_APPLE_IX16,
+		.fourcc = V4L2_PIX_FMT_APPLE_AX16,
 		.image_fmt = AVD_IMG_FMT_422_8BIT,
 	},
 	{
-		.fourcc = V4L2_PIX_FMT_APPLE_IX23,
+		.fourcc = V4L2_PIX_FMT_APPLE_AX23,
 		.image_fmt = AVD_IMG_FMT_422_10BIT,
 	},
 };
 
 static bool is_interchange(u32 fourcc)
 {
-	return fourcc == V4L2_PIX_FMT_APPLE_IX12 ||
-		fourcc == V4L2_PIX_FMT_APPLE_IX16 ||
-		fourcc == V4L2_PIX_FMT_APPLE_IX03 ||
-		fourcc == V4L2_PIX_FMT_APPLE_IX23;
+	return fourcc == V4L2_PIX_FMT_APPLE_AX12 ||
+		fourcc == V4L2_PIX_FMT_APPLE_AX16 ||
+		fourcc == V4L2_PIX_FMT_APPLE_AX03 ||
+		fourcc == V4L2_PIX_FMT_APPLE_AX23;
 }
 
 static bool avd_image_fmt_match(enum avd_image_fmt fmt1,
