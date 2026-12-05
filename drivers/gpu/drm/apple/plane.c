@@ -377,8 +377,6 @@ static void apple_plane_atomic_update(struct drm_plane *plane,
 		u32 height = drm_format_info_plane_height(fb->format, fb->height, i);
 		u32 bw = drm_format_info_block_width(fb->format, i);
 		u32 bh = drm_format_info_block_height(fb->format, i);
-		u32 bpp;
-
 
 		surf->planes[i] = (struct dcp_plane_info){
 			.width = width,
@@ -388,11 +386,10 @@ static void apple_plane_atomic_update(struct drm_plane *plane,
 		};
 
 		switch (fb->modifier) {
-		case DRM_FORMAT_MOD_APPLE_INTERCHANGE:
-			struct dcp_image_layout layout;
-
-			bpp = fmt->char_per_block[i] * 8 / (bw * bh);
-			layout = apple_get_ix_layout(width, height, bpp, i, fmt->is_yuv);
+		case DRM_FORMAT_MOD_APPLE_INTERCHANGE: {
+			u32 bpp = fmt->char_per_block[i] * 8 / (bw * bh);
+			struct dcp_image_layout layout =
+				apple_get_ix_layout(width, height, bpp, i, fmt->is_yuv);
 
 			surf->planes[i].tile_w = layout.tile_w;
 			surf->planes[i].tile_h = layout.tile_h;
@@ -414,6 +411,7 @@ static void apple_plane_atomic_update(struct drm_plane *plane,
 				.compression_type = DCP_COMPRESSION_INTERCHANGE,
 			};
 			break;
+		}
 		case DRM_FORMAT_MOD_INVALID:
 		case DRM_FORMAT_MOD_LINEAR:
 			surf->planes[i].tile_w = bw;
